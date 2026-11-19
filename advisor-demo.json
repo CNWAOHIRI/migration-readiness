@@ -1,0 +1,40 @@
+{
+  "project": "PORTAL-0428",
+  "environment": "production",
+  "current": {
+    "summary": "The portal and its self-managed database run on virtual machines. The portal depends on the identity service.",
+    "maintenance_hours_per_week": 10
+  },
+  "constraints": {
+    "max_downtime_minutes": 30
+  },
+  "options": [
+    {
+      "id": "lift-and-shift",
+      "description": "Move the portal and database together to new virtual machines.",
+      "evidence": {
+        "downtime_minutes": {"value": 90, "kind": "measured", "source": "Synthetic full-stack rehearsal: elapsed service interruption."},
+        "identity_compatible": {"value": true, "kind": "measured", "source": "Synthetic full-stack rehearsal: identity sign-in test passed."},
+        "maintenance_hours_per_week": {"value": 8, "kind": "estimated", "source": "Synthetic operations estimate for continued self-management."}
+      }
+    },
+    {
+      "id": "managed-database-first",
+      "description": "Move the database to a managed service and keep the portal in place for the first wave.",
+      "evidence": {
+        "downtime_minutes": {"value": 22, "kind": "measured", "source": "Synthetic database-only rehearsal: elapsed service interruption."},
+        "identity_compatible": {"value": true, "kind": "measured", "source": "Synthetic database-only rehearsal: portal identity sign-in test passed."},
+        "maintenance_hours_per_week": {"value": 4, "kind": "estimated", "source": "Synthetic operations estimate after moving database maintenance to a managed service."}
+      }
+    },
+    {
+      "id": "replace-portal-platform",
+      "description": "Replatform the portal and database onto a new managed application stack.",
+      "evidence": {
+        "downtime_minutes": {"value": 12, "kind": "estimated", "source": "Synthetic engineering estimate; cutover has not been rehearsed."},
+        "identity_compatible": {"value": null, "kind": "missing", "source": "Identity integration with the target stack has not been tested."},
+        "maintenance_hours_per_week": {"value": 2, "kind": "estimated", "source": "Synthetic operations estimate for a managed application stack."}
+      }
+    }
+  ]
+}

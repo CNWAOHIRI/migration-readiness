@@ -1,0 +1,21 @@
+services:
+  monitor:
+    build: .
+    image: migration-readiness-demo
+    command: ["watch"]
+    network_mode: none
+    volumes:
+      - inbox:/inbox:ro
+      - state:/state
+  publisher:
+    build: .
+    image: migration-readiness-demo
+    profiles: ["tools"]
+    command: ["publish", "baseline"]
+    network_mode: none
+    volumes:
+      - inbox:/inbox
+
+volumes:
+  inbox:
+  state:

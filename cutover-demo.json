@@ -1,0 +1,26 @@
+{
+  "project": "PORTAL-0428",
+  "assessment_id": 4003,
+  "window": {
+    "start": "2026-11-28T22:00:00+01:00",
+    "end": "2026-11-28T23:00:00+01:00",
+    "approved_by": "Demo change lead",
+    "approval_reference": "DEMO-CHG-428"
+  },
+  "owners": {
+    "prepare": "Demo database lead",
+    "rehearse": "Demo migration engineer",
+    "approve": "Demo change lead",
+    "cutover": "Demo migration engineer",
+    "validate": "Demo QA lead",
+    "rollback": "Demo database lead"
+  },
+  "rollback": {
+    "passed": true,
+    "rehearsal_revision": 4,
+    "duration_minutes": 3,
+    "buffer_minutes": 2,
+    "abort_deadline": "2026-11-28T22:25:00+01:00",
+    "evidence_reference": "DEMO-ROLLBACK-R4"
+  }
+}

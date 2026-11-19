@@ -1,0 +1,7 @@
+{
+  "migration-plan.md": "The customer portal and its database will migrate. The approved cutover is November 28, 2026.",
+  "dependency-map.csv": "service,dependency,required_test\nportal,identity service,identity integration",
+  "test-results.csv": "test,status\nportal smoke,PASS\nidentity integration,PENDING",
+  "rollback-runbook.md": "Portal rollback: redeploy the last stable portal version. Database restore procedure: missing.",
+  "cutover-calendar.csv": "event,date\ncustomer portal cutover,2026-11-29"
+}
