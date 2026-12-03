@@ -1,0 +1,30 @@
+baseline PORTAL-0428 | Plan status: NO_DRAFT
+rehearsal-passed PORTAL-0428 | Plan status: DRAFT
+rehearsal-regressed PORTAL-0428 | Plan status: BLOCKED
+rehearsal-recovered PORTAL-0428 | Plan status: DRAFT
+2026-12-03T15:28:40+00:00  RECOMMEND_FOR_PLANNING  managed-database-first  {"inventory": 1, "operations": 1, "policy": 1, "rehearsal": 4}
+2026-12-03T15:28:40+00:00  NO_MIGRATION_RECOMMENDED    {"inventory": 1, "operations": 1, "policy": 1, "rehearsal": 3}
+2026-12-03T15:28:40+00:00  RECOMMEND_FOR_PLANNING  managed-database-first  {"inventory": 1, "operations": 1, "policy": 1, "rehearsal": 2}
+2026-12-03T15:28:39+00:00  NO_MIGRATION_RECOMMENDED    {"inventory": 1, "operations": 1, "policy": 1, "rehearsal": 1}
+2026-12-03T15:28:39+00:00  WAITING_FOR_FEEDS    {"inventory": 1, "policy": 1, "rehearsal": 1}
+2026-12-03T15:28:39+00:00  WAITING_FOR_FEEDS    {"inventory": 1, "policy": 1}
+2026-12-03T15:28:39+00:00  WAITING_FOR_FEEDS    {"inventory": 1}
+
+Draft sign-off recorded for PORTAL-0428, assessment 4003.
+
+Proposed rollback deadline 22:25
+PORTAL-0428 | Cutover readiness: READY_FOR_CUTOVER_DECISION
+- PASS — draft sign-off. The latest draft has a current human sign-off.
+- PASS — evidence scope. Evidence identifies assessment 4003.
+- PASS — task owners. Every cutover and rollback task has a named owner.
+- PASS — approved window. Demo change lead approved the window in DEMO-CHG-428.
+- PASS — rollback rehearsal. Rollback passed at rehearsal revision 4 and took 3 minutes.
+- PASS — abort deadline. The deadline reserves 3 minutes for rollback plus a 2-minute buffer within the 30-minute limit and approved window.
+Proposed rollback deadline 22:26
+PORTAL-0428 | Cutover readiness: HOLD
+- PASS — draft sign-off. The latest draft has a current human sign-off.
+- PASS — evidence scope. Evidence identifies assessment 4003.
+- PASS — task owners. Every cutover and rollback task has a named owner.
+- PASS — approved window. Demo change lead approved the window in DEMO-CHG-428.
+- PASS — rollback rehearsal. Rollback passed at rehearsal revision 4 and took 3 minutes.
+- BLOCKED — abort deadline. Abort deadline is too late. The latest safe deadline is 2026-11-28T22:25:00+01:00

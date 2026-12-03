@@ -1,6 +1,28 @@
 # Ores Tech IT Migration Readiness Agent
 
-A local prototype that watches synthetic enterprise migration data and recommends a migration option when the evidence supports one. It also drafts a plan, records human sign-off against a specific assessment, and checks whether a cutover can go ahead. It is built with Python, SQLite, Docker Compose, and a local Ollama model (`qwen3.5:4b`).
+## Start here · Should the migration go ahead?
+
+I designed and tested this prototype internally at Ores Tech for IT managers responsible for moving a service without exceeding its downtime allowance. I defined the evidence checks and tested how a recommendation changes when a rehearsal fails. All project records and approvals here are fictional.
+
+**Read the demonstration without installing anything.** A team has 30 minutes to move a portal database. A 22-minute rehearsal supports planning. A later 45-minute rehearsal blocks it. After a successful 24-minute rehearsal, a reviewer can approve a fresh draft. The system never moves infrastructure.
+
+- [Decision history and both deadline checks](replay.txt)
+- [Separate local AI review](local-review.json) and [the records it cites](portal-demo.json). The pending identity test helps explain the HOLD recommendation.
+
+**Where the model fits.** Qwen 3.5 runs locally through Ollama and reviews written evidence. Python checks references. The planning replay uses fixed rules and simulated approval, so anyone can reproduce the timing decision without downloading a model. Neither path calls Claude.
+
+## Reproduce the examples
+
+From the repository root with Python 3.12, run `python3 demo.py`. It creates temporary data, processes four updates, records fictional sign-off and checks both proposed deadlines. It removes its temporary database on exit.
+
+For the separate language review, install and start Ollama, then run:
+
+```sh
+ollama pull qwen3.5:4b
+python3 review.py portal-demo.json --workers 1
+```
+
+Compare the cited lines with the input records. Wording can vary between runs.
 
 ## Main components
 
@@ -28,21 +50,29 @@ The Docker pipeline was run end to end. For `PORTAL-0428`, the recommendation ch
 | 3 | 45 minutes of downtime against a 30-minute limit | Withdraw the recommendation and block the draft |
 | 4 | 24 minutes of downtime, identity test passed | Produce a fresh draft, signed off against assessment `4003` |
 
-The pre-cutover check passed at **22:25** and returned `HOLD` at **22:26**. The demo assumes the interruption starts at 22:00. The 30-minute limit has to cover 3 minutes of measured rollback time plus a 2-minute buffer, so 22:25 is the latest safe abort deadline.
+The proposed **22:25 rollback deadline** passes. Proposing **22:26** returns HOLD. Starting at 22:00 leaves 30 minutes, including three for rollback and two in reserve. Both checks run before the fictional window. The replay fixes the assessment date because the original window is historical. Live checks use the current clock.
 
-## Running the demo
+## Optional Docker monitor
 
-Start the monitor from the project folder:
-
-```sh
-docker compose up -d --build monitor
-```
-
-Then inspect a project:
+Use a fresh Compose project name for each independent run. The monitor reads shared files and runs offline. Run the Ollama review separately on the host.
 
 ```sh
-docker compose exec monitor python pipeline.py show PORTAL-0428 --history
-docker compose exec monitor python pipeline.py plan PORTAL-0428
-docker compose exec -T monitor python pipeline.py readiness PORTAL-0428 \
-  --evidence - < cutover-demo.json
+export COMPOSE_PROJECT_NAME=review$(date +%s)
+docker compose build monitor publisher
+for stage in baseline rehearsal-passed rehearsal-regressed rehearsal-recovered
+do
+  docker compose run --rm publisher publish "$stage"
+  docker compose run --rm monitor watch --once
+done
+docker compose run --rm monitor show PORTAL-0428 --history
+docker compose run --rm monitor plan PORTAL-0428 --json
 ```
+
+Review the plan before recording a fictional approval. For the clean example with assessment 4003:
+
+```sh
+docker compose run --rm monitor sign-off PORTAL-0428 --assessment-id 4003 --reviewer "Demo reviewer"
+docker compose run --rm -T monitor readiness PORTAL-0428 --evidence - < cutover-demo.json
+```
+
+Expect HOLD when the fixture window has expired. Use the Python replay above to compare both deadlines at the original review time.

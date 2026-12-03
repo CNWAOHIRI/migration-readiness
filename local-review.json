@@ -1,0 +1,53 @@
+{
+  "recommendation": "HOLD",
+  "specialists": {
+    "testing": {
+      "status": "blocker",
+      "finding": "The identity integration test is currently pending and has not passed, which represents a critical gap in coverage since the portal smoke test does not cover this specific dependency.",
+      "evidence": [
+        {
+          "file": "dependency-map.csv",
+          "line": 2,
+          "quote": "portal,identity service,identity integration"
+        },
+        {
+          "file": "test-results.csv",
+          "line": 3,
+          "quote": "identity integration,PENDING"
+        }
+      ]
+    },
+    "rollback": {
+      "status": "blocker",
+      "finding": "The migration plan specifies that the customer portal and its database will migrate, but the rollback runbook lacks a documented action for restoring the database.",
+      "evidence": [
+        {
+          "file": "migration-plan.md",
+          "line": 1,
+          "quote": "The customer portal and its database will migrate. The approved cutover is November 28, 2026."
+        },
+        {
+          "file": "rollback-runbook.md",
+          "line": 1,
+          "quote": "Portal rollback: redeploy the last stable portal version. Database restore procedure: missing."
+        }
+      ]
+    },
+    "schedule": {
+      "status": "blocker",
+      "finding": "The planned cutover date for the customer portal is November 28, 2026 in migration-plan.md line 1, which conflicts with the scheduled date of November 29, 2026 listed in cutover-calendar.csv line 2.",
+      "evidence": [
+        {
+          "file": "migration-plan.md",
+          "line": 1,
+          "quote": "The customer portal and its database will migrate. The approved cutover is November 28, 2026."
+        },
+        {
+          "file": "cutover-calendar.csv",
+          "line": 2,
+          "quote": "customer portal cutover,2026-11-29"
+        }
+      ]
+    }
+  }
+}
